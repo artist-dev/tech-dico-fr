@@ -11,9 +11,10 @@ Tu lis de la documentation en anglais et tu bloques sur un mot ?
 **tech-dico-fr** est là pour ça.
 
 <!-- CAPTURE D'ÉCRAN -->
-> 📸 *Capture d'écran à venir après déploiement sur GitHub Pages*
+![Capture](./public/capture.png)
 
 **[→ Voir la démo en ligne](https://artist-dev.github.io/tech-dico-fr/)**
+
 
 ---
 
@@ -183,4 +184,4 @@ MIT — Voir le fichier [LICENSE](LICENSE) pour les détails.
 
 ---
 
-*Un projet open source de la [Communauté Artist](https://github.com/artist-dev) · Maintenu par [Cherif Diouf](https://github.com/cherifdiouf)*
+*Un projet open source de la [Communauté Artist](https://github.com/artist-dev) · Maintenu par [Cherif Diouf](https://github.com/Maximus203)*
