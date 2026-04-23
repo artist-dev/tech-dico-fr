@@ -1,0 +1,185 @@
+{
+  "version": "1.0.0",
+  "terms": [
+    {
+      "id": "deprecated",
+      "en": "deprecated",
+      "fr": "obsolète / déprécié",
+      "category": "general",
+      "definition": "Se dit d'une fonctionnalité encore utilisable mais dont l'usage est déconseillé car elle sera supprimée dans une version future. Le code qui l'utilise continuera de fonctionner, mais un avertissement peut apparaître.",
+      "example": "La méthode String.prototype.substr() est deprecated, préférez slice() ou substring() à la place.",
+      "see_also": ["legacy", "breaking-change"]
+    },
+    {
+      "id": "callback",
+      "en": "callback",
+      "fr": "fonction de rappel / rappel",
+      "category": "general",
+      "definition": "Une fonction passée en argument à une autre fonction, et appelée une fois qu'une opération est terminée. Mécanisme central de la programmation asynchrone en JavaScript avant l'arrivée des Promises.",
+      "example": "setTimeout(function() { console.log('Terminé !'); }, 1000); — la fonction anonyme est un callback.",
+      "see_also": ["promise", "async-await"]
+    },
+    {
+      "id": "race-condition",
+      "en": "race condition",
+      "fr": "condition de course",
+      "category": "backend",
+      "definition": "Situation où le comportement d'un programme dépend de l'ordre ou du timing d'événements non contrôlés (accès simultanés à une ressource partagée). Peut provoquer des bugs imprévisibles difficiles à reproduire.",
+      "example": "Deux utilisateurs qui réservent le dernier billet disponible en même temps : sans protection, les deux peuvent réussir, surchargeant la capacité.",
+      "see_also": ["mutex", "thread-safe", "deadlock"]
+    },
+    {
+      "id": "idempotent",
+      "en": "idempotent",
+      "fr": "idempotent",
+      "category": "backend",
+      "definition": "Une opération est idempotente si l'exécuter plusieurs fois produit le même résultat que de l'exécuter une seule fois. Propriété cruciale pour les APIs REST et les systèmes distribués.",
+      "example": "Une requête HTTP DELETE sur /users/42 est idempotente : supprimer l'utilisateur une ou dix fois donne le même état final (l'utilisateur n'existe plus).",
+      "see_also": ["rest", "http-methods"]
+    },
+    {
+      "id": "middleware",
+      "en": "middleware",
+      "fr": "intergiciel / couche intermédiaire",
+      "category": "backend",
+      "definition": "Composant logiciel qui s'intercale entre la requête entrante et la réponse sortante. Permet de centraliser des comportements transversaux comme l'authentification, la journalisation ou la gestion des erreurs.",
+      "example": "Dans Express.js : app.use(authMiddleware) vérifie le token JWT avant chaque requête protégée.",
+      "see_also": ["pipeline", "interceptor"]
+    },
+    {
+      "id": "payload",
+      "en": "payload",
+      "fr": "charge utile / données utiles",
+      "category": "general",
+      "definition": "La partie utile des données transmises dans une requête ou une réponse, par opposition aux métadonnées (headers, etc.). Dans un JWT, le payload contient les informations sur l'utilisateur.",
+      "example": "Dans une requête POST, le payload est le corps JSON : { \"name\": \"Alice\", \"email\": \"alice@example.com\" }.",
+      "see_also": ["jwt", "request-body", "header"]
+    },
+    {
+      "id": "rollback",
+      "en": "rollback",
+      "fr": "retour arrière / annulation",
+      "category": "database",
+      "definition": "Opération qui annule toutes les modifications effectuées dans une transaction de base de données, ramenant les données à leur état antérieur. Utilisé aussi en déploiement pour revenir à une version précédente.",
+      "example": "Si une erreur survient lors d'un virement bancaire après le débit mais avant le crédit, le rollback annule le débit pour éviter une perte d'argent.",
+      "see_also": ["transaction", "migration", "commit"]
+    },
+    {
+      "id": "seed",
+      "en": "seed / seeding",
+      "fr": "données initiales / amorçage",
+      "category": "database",
+      "definition": "Processus d'insertion de données de départ dans une base de données, généralement pour les tests ou pour initialiser un environnement de développement avec des données réalistes.",
+      "example": "php artisan db:seed — remplit la base avec des utilisateurs, des produits et des catégories fictifs pour tester l'application.",
+      "see_also": ["migration", "fixture", "factory"]
+    },
+    {
+      "id": "migration",
+      "en": "migration",
+      "fr": "migration",
+      "category": "database",
+      "definition": "Fichier versionné qui décrit une modification du schéma de base de données (création de table, ajout de colonne, etc.). Permet de faire évoluer la structure de la base de manière contrôlée et réversible.",
+      "example": "Une migration crée la table users avec ses colonnes, une autre ajoute la colonne avatar_url — chaque changement est tracé.",
+      "see_also": ["rollback", "seed", "schema"]
+    },
+    {
+      "id": "linter",
+      "en": "linter",
+      "fr": "analyseur statique / linteur",
+      "category": "devops",
+      "definition": "Outil qui analyse le code source à la recherche d'erreurs, de mauvaises pratiques ou de violations de style, sans exécuter le code. Améliore la qualité et l'homogénéité du code dans une équipe.",
+      "example": "ESLint signale une variable déclarée mais jamais utilisée ; Laravel Pint reformate automatiquement le code PHP selon la convention PSR-12.",
+      "see_also": ["code-style", "static-analysis", "formatter"]
+    },
+    {
+      "id": "hoisting",
+      "en": "hoisting",
+      "fr": "hissage / élévation",
+      "category": "frontend",
+      "definition": "Comportement de JavaScript qui déplace les déclarations de variables (var) et de fonctions en haut de leur portée avant l'exécution. Peut être source de bugs pour les débutants.",
+      "example": "console.log(x); var x = 5; // Affiche undefined — x est hissé mais pas sa valeur. Avec let ou const, cela lèverait une erreur.",
+      "see_also": ["scope", "closure", "temporal-dead-zone"]
+    },
+    {
+      "id": "closure",
+      "en": "closure",
+      "fr": "fermeture / closure",
+      "category": "frontend",
+      "definition": "Fonction qui capture et mémorise les variables de son environnement lexical, même après que cet environnement ait cessé d'exister. Fondamental pour la création de modules et de données privées en JavaScript.",
+      "example": "function compteur() { let n = 0; return function() { return ++n; }; } — la fonction retournée mémorise n même après la fin de compteur().",
+      "see_also": ["scope", "hoisting", "higher-order-function"]
+    },
+    {
+      "id": "thread-safe",
+      "en": "thread-safe",
+      "fr": "sûr pour les threads / sans danger concurrent",
+      "category": "backend",
+      "definition": "Un code est thread-safe s'il fonctionne correctement lorsque plusieurs threads l'exécutent simultanément, sans provoquer de corruption de données ou de comportements imprévisibles.",
+      "example": "Une ArrayList Java n'est pas thread-safe (deux threads peuvent corrompre la liste), contrairement à ConcurrentLinkedQueue conçue pour l'usage concurrent.",
+      "see_also": ["race-condition", "mutex", "deadlock"]
+    },
+    {
+      "id": "mutex",
+      "en": "mutex",
+      "fr": "verrou d'exclusion mutuelle",
+      "category": "backend",
+      "definition": "Mécanisme de synchronisation qui garantit qu'une seule tâche à la fois peut accéder à une ressource partagée. Abréviation de « mutual exclusion » (exclusion mutuelle).",
+      "example": "Un mutex sur la lecture de fichier de log garantit que deux processus n'écrivent pas en même temps, évitant ainsi un fichier corrompu.",
+      "see_also": ["race-condition", "thread-safe", "deadlock", "semaphore"]
+    },
+    {
+      "id": "orm",
+      "en": "ORM (Object-Relational Mapping)",
+      "fr": "mapping objet-relationnel",
+      "category": "database",
+      "definition": "Technique qui permet de manipuler une base de données relationnelle en utilisant des objets du langage de programmation, sans écrire de SQL manuellement. L'ORM traduit les opérations objet en requêtes SQL.",
+      "example": "Eloquent (Laravel) : User::where('active', true)->get() génère automatiquement SELECT * FROM users WHERE active = 1.",
+      "see_also": ["migration", "query-builder", "active-record"]
+    },
+    {
+      "id": "cors",
+      "en": "CORS (Cross-Origin Resource Sharing)",
+      "fr": "partage de ressources cross-origine",
+      "category": "security",
+      "definition": "Mécanisme de sécurité des navigateurs qui contrôle quelles origines externes (domaines, ports) peuvent accéder aux ressources d'un serveur. Le serveur doit explicitement autoriser les domaines clients.",
+      "example": "Votre frontend sur http://localhost:3000 appelle une API sur http://localhost:8000 — sans configuration CORS sur l'API, le navigateur bloque la réponse.",
+      "see_also": ["csrf", "same-origin-policy", "preflight"]
+    },
+    {
+      "id": "csrf",
+      "en": "CSRF (Cross-Site Request Forgery)",
+      "fr": "falsification de requête intersites",
+      "category": "security",
+      "definition": "Attaque où un site malveillant pousse le navigateur d'un utilisateur connecté à effectuer une requête non souhaitée vers un autre site. Contré par des tokens CSRF uniques inclus dans chaque formulaire.",
+      "example": "Un utilisateur connecté à sa banque visite un site piégé. Ce site envoie silencieusement une requête de virement à la banque, qui l'exécute car le cookie de session est présent.",
+      "see_also": ["cors", "xss", "token"]
+    },
+    {
+      "id": "pipeline",
+      "en": "pipeline",
+      "fr": "pipeline / chaîne de traitement",
+      "category": "devops",
+      "definition": "Séquence d'étapes automatisées exécutées dans un ordre défini, où la sortie de chaque étape est l'entrée de la suivante. En CI/CD, désigne l'enchaînement lint → tests → build → déploiement.",
+      "example": "Le pipeline CI de ce projet : vérification du JSON → si valide, mise en ligne automatique sur GitHub Pages.",
+      "see_also": ["ci-cd", "workflow", "middleware"]
+    },
+    {
+      "id": "webhook",
+      "en": "webhook",
+      "fr": "point de rappel web / webhook",
+      "category": "web",
+      "definition": "Mécanisme où un service envoie automatiquement une requête HTTP vers une URL configurée lorsqu'un événement précis se produit. Inverse du polling : c'est le serveur qui notifie le client, pas l'inverse.",
+      "example": "GitHub envoie un webhook à votre serveur à chaque push, déclenchant automatiquement le déploiement. Stripe notifie votre API quand un paiement est confirmé.",
+      "see_also": ["callback", "event-driven", "polling"]
+    },
+    {
+      "id": "polyfill",
+      "en": "polyfill",
+      "fr": "prothèse / émulation de fonctionnalité",
+      "category": "frontend",
+      "definition": "Morceau de code (généralement JavaScript) qui reproduit une fonctionnalité native manquante dans certains navigateurs anciens. Permet d'utiliser des APIs modernes tout en supportant des environnements plus anciens.",
+      "example": "Si le navigateur ne supporte pas fetch(), un polyfill l'implémente avec XMLHttpRequest, rendant le code compatible sans modification.",
+      "see_also": ["transpiler", "babel", "browser-compatibility"]
+    }
+  ]
+}

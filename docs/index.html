@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dictionnaire des termes techniques du développement — traductions et définitions en français pour les développeurs francophones." />
+  <title>tech-dico-fr — Dictionnaire technique EN→FR</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__brand">
+        <h1 class="header__title">tech-dico-fr</h1>
+        <span class="header__tagline">Dictionnaire technique EN→FR</span>
+      </div>
+      <nav class="header__nav" aria-label="Navigation principale">
+        <a
+          href="https://github.com/artist-dev/tech-dico-fr"
+          class="btn btn--outline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://github.com/artist-dev/tech-dico-fr/blob/main/CONTRIBUTING.md"
+          class="btn btn--primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Contribuer
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <p id="hero-title" class="hero__subtitle">
+        Tu lis de la doc en anglais et tu bloques sur un mot ? Cherche ici.
+      </p>
+      <div class="search-wrapper" role="search">
+        <label for="search-input" class="sr-only">Rechercher un terme technique</label>
+        <svg class="search-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          class="search-input"
+          placeholder="callback, cors, middleware…"
+          autocomplete="off"
+          aria-describedby="search-hint"
+        />
+      </div>
+      <p id="search-hint" class="hero__hint">
+        Recherche dans le terme anglais, la traduction et la définition · <kbd>Ctrl K</kbd> pour focus
+      </p>
+    </div>
+  </section>
+
+  <section class="filters-section" aria-label="Filtrer par catégorie">
+    <div class="container">
+      <div class="filters" id="filters" role="group" aria-label="Catégories"></div>
+    </div>
+  </section>
+
+  <main class="main" id="main-content">
+    <div class="container">
+
+      <div class="stats" id="stats" aria-live="polite" aria-atomic="true"></div>
+
+      <div
+        class="terms-grid"
+        id="terms-grid"
+        role="list"
+        aria-label="Liste des termes"
+        aria-live="polite"
+      ></div>
+
+      <div class="empty-state" id="empty-state" hidden aria-live="polite">
+        <p class="empty-state__title">Aucun terme trouvé</p>
+        <p class="empty-state__text">
+          Ce terme n'est pas encore dans le dictionnaire.
+          <a
+            href="https://github.com/artist-dev/tech-dico-fr/issues/new?template=nouveau-terme.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Propose-le en ouvrant une issue.
+          </a>
+        </p>
+      </div>
+
+      <nav class="pagination" id="pagination" aria-label="Pagination" hidden>
+        <button class="btn btn--outline" id="btn-prev" aria-label="Page précédente" disabled>
+          &larr; Précédent
+        </button>
+        <span class="pagination__info" id="pagination-info" aria-live="polite"></span>
+        <button class="btn btn--outline" id="btn-next" aria-label="Page suivante" disabled>
+          Suivant &rarr;
+        </button>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__text">
+        Un projet open source de la
+        <a href="https://github.com/artist-dev" target="_blank" rel="noopener noreferrer">Communauté Artist</a>
+        · Licence MIT
+      </p>
+      <p class="footer__text">
+        <a href="https://github.com/artist-dev/tech-dico-fr/issues/new?template=nouveau-terme.md" target="_blank" rel="noopener noreferrer">Proposer un terme</a>
+        ·
+        <a href="https://github.com/artist-dev/tech-dico-fr/issues/new?template=correction.md" target="_blank" rel="noopener noreferrer">Signaler une erreur</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
