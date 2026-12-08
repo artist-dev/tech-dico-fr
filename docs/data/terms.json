@@ -180,6 +180,735 @@
       "definition": "Morceau de code (généralement JavaScript) qui reproduit une fonctionnalité native manquante dans certains navigateurs anciens. Permet d'utiliser des APIs modernes tout en supportant des environnements plus anciens.",
       "example": "Si le navigateur ne supporte pas fetch(), un polyfill l'implémente avec XMLHttpRequest, rendant le code compatible sans modification.",
       "see_also": ["transpiler", "babel", "browser-compatibility"]
+    },
+    {
+      "id": "legacy",
+      "en": "legacy",
+      "fr": "héritage / ancien code",
+      "category": "general",
+      "definition": "Se dit d'un code, d'un système ou d'une technologie ancienne qui fonctionne encore et reste en production, mais qui est difficile à faire évoluer. On le conserve souvent parce que le remplacer coûterait trop cher ou serait risqué.",
+      "example": "Le module de facturation est du code legacy écrit il y a 15 ans : personne n'ose y toucher sans tests.",
+      "see_also": ["deprecated", "refactoring", "technical-debt"]
+    },
+    {
+      "id": "breaking-change",
+      "en": "breaking change",
+      "fr": "changement non rétrocompatible",
+      "category": "general",
+      "definition": "Modification d'une bibliothèque, d'une API ou d'un outil qui casse le code existant de ceux qui l'utilisent. Elle oblige les utilisateurs à adapter leur code, c'est pourquoi on la signale par un changement de version majeure.",
+      "example": "Passer de la version 2.x à 3.x de la librairie supprime la fonction getUser() : c'est un breaking change.",
+      "see_also": ["deprecated", "dependency"]
+    },
+    {
+      "id": "promise",
+      "en": "promise",
+      "fr": "promesse",
+      "category": "frontend",
+      "definition": "Objet JavaScript qui représente le résultat futur d'une opération asynchrone, comme une requête réseau. Il peut être en attente, réussi (resolved) ou échoué (rejected), et permet d'enchaîner des actions avec .then() et .catch() au lieu d'empiler des callbacks.",
+      "example": "fetch('/api/users').then(res => res.json()).catch(err => console.error(err));",
+      "see_also": ["callback", "async-await"]
+    },
+    {
+      "id": "async-await",
+      "en": "async/await",
+      "fr": "asynchrone / attendre",
+      "category": "frontend",
+      "definition": "Syntaxe JavaScript permettant d'écrire du code asynchrone de façon lisible, comme s'il était synchrone. Le mot-clé async déclare qu'une fonction retourne une Promise, et await met en pause l'exécution jusqu'à la résolution de cette Promise.",
+      "example": "const data = await fetch('/api/users'); — au lieu d'enchaîner des .then(), on attend le résultat comme une valeur normale.",
+      "see_also": ["callback", "promise"]
+    },
+    {
+      "id": "deadlock",
+      "en": "deadlock",
+      "fr": "interblocage",
+      "category": "backend",
+      "definition": "Situation où deux processus ou threads s'attendent mutuellement, chacun détenant une ressource dont l'autre a besoin. Aucun ne peut avancer et le programme reste figé. On l'évite en acquérant les verrous toujours dans le même ordre.",
+      "example": "Le thread A verrouille la table clients puis attend commandes, pendant que le thread B fait l'inverse : deadlock.",
+      "see_also": ["mutex", "semaphore", "race-condition"]
+    },
+    {
+      "id": "rest",
+      "en": "REST",
+      "fr": "transfert d'état représentationnel",
+      "category": "web",
+      "definition": "Style d'architecture pour concevoir des APIs web où chaque ressource (utilisateur, article…) a une URL et où l'on agit dessus avec les méthodes HTTP standard. Une API REST est sans état : chaque requête contient tout ce dont le serveur a besoin.",
+      "example": "GET /users/42 récupère l'utilisateur 42, DELETE /users/42 le supprime.",
+      "see_also": ["http-methods", "endpoint", "api"]
+    },
+    {
+      "id": "http-methods",
+      "en": "HTTP methods",
+      "fr": "méthodes HTTP",
+      "category": "web",
+      "definition": "Verbes qui indiquent l'action que le client veut faire sur une ressource : GET lit, POST crée, PUT remplace, PATCH modifie en partie et DELETE supprime. Les choisir correctement rend une API prévisible et facile à comprendre.",
+      "example": "POST /articles avec un corps JSON crée un article, GET /articles le liste.",
+      "see_also": ["rest", "idempotent", "endpoint"]
+    },
+    {
+      "id": "interceptor",
+      "en": "interceptor",
+      "fr": "intercepteur",
+      "category": "backend",
+      "definition": "Morceau de code qui s'insère automatiquement avant ou après le traitement d'une requête ou d'une réponse, sans modifier le code appelant. Il sert à factoriser des tâches répétitives comme ajouter un jeton d'authentification ou gérer les erreurs.",
+      "example": "Un intercepteur Axios ajoute l'en-tête Authorization à chaque requête sortante.",
+      "see_also": ["middleware", "header", "token"]
+    },
+    {
+      "id": "jwt",
+      "en": "JWT (JSON Web Token)",
+      "fr": "jeton web JSON",
+      "category": "security",
+      "definition": "Jeton compact et signé qui contient des informations (identité, droits, date d'expiration) encodées en JSON. Le serveur peut vérifier son authenticité sans consulter la base de données, ce qui en fait un format courant pour l'authentification d'APIs.",
+      "example": "Après la connexion, le serveur renvoie un JWT que le client place dans l'en-tête Authorization: Bearer <jwt>.",
+      "see_also": ["token", "authentication", "payload"]
+    },
+    {
+      "id": "request-body",
+      "en": "request body",
+      "fr": "corps de la requête",
+      "category": "web",
+      "definition": "Partie d'une requête HTTP qui contient les données envoyées au serveur, par exemple le contenu d'un formulaire ou un objet JSON. On l'utilise surtout avec POST, PUT et PATCH, alors que GET transmet ses paramètres dans l'URL.",
+      "example": "POST /users avec le corps {\"name\": \"Awa\", \"email\": \"awa@mail.com\"} crée un utilisateur.",
+      "see_also": ["payload", "http-methods", "header"]
+    },
+    {
+      "id": "header",
+      "en": "header",
+      "fr": "en-tête",
+      "category": "web",
+      "definition": "Information complémentaire jointe à une requête ou une réponse HTTP, sous forme de paires nom/valeur. Les en-têtes indiquent par exemple le type de contenu, l'authentification, la langue ou les règles de cache, sans faire partie des données elles-mêmes.",
+      "example": "Content-Type: application/json indique au serveur que le corps de la requête est du JSON.",
+      "see_also": ["request-body", "cookie", "cors"]
+    },
+    {
+      "id": "transaction",
+      "en": "transaction",
+      "fr": "transaction",
+      "category": "database",
+      "definition": "Groupe d'opérations sur une base de données exécutées comme un tout : soit elles réussissent toutes, soit aucune n'est appliquée. Elle protège la cohérence des données, par exemple lors d'un virement entre deux comptes.",
+      "example": "Débiter le compte A et créditer le compte B dans une même transaction : si le crédit échoue, le débit est annulé.",
+      "see_also": ["rollback", "commit"]
+    },
+    {
+      "id": "commit",
+      "en": "commit",
+      "fr": "validation / enregistrement",
+      "category": "git",
+      "definition": "Dans Git, enregistrement d'un instantané des modifications du projet avec un message qui explique ce qui a changé. Chaque commit a un identifiant unique et permet de revenir en arrière. En base de données, commit désigne aussi la validation définitive d'une transaction.",
+      "example": "git commit -m \"fix: corriger le calcul de la TVA\"",
+      "see_also": ["branch", "rollback", "transaction"]
+    },
+    {
+      "id": "fixture",
+      "en": "fixture",
+      "fr": "jeu de données de test",
+      "category": "testing",
+      "definition": "Ensemble de données ou d'état préparé à l'avance pour exécuter des tests de façon reproductible. Il garantit que chaque test démarre dans la même situation, quel que soit l'ordre d'exécution.",
+      "example": "Un fichier users.json fournit trois utilisateurs fictifs chargés avant chaque test d'intégration.",
+      "see_also": ["seed", "factory", "unit-test"]
+    },
+    {
+      "id": "factory",
+      "en": "factory",
+      "fr": "fabrique",
+      "category": "general",
+      "definition": "Patron de conception où une fonction ou une classe se charge de créer des objets, afin de cacher les détails de leur construction. En test, une factory génère rapidement des objets réalistes avec des valeurs par défaut modifiables.",
+      "example": "createUser({ role: 'admin' }) renvoie un utilisateur complet avec un nom et un email générés automatiquement.",
+      "see_also": ["fixture", "seed", "dependency-injection"]
+    },
+    {
+      "id": "schema",
+      "en": "schema",
+      "fr": "schéma",
+      "category": "database",
+      "definition": "Description de la structure d'une base de données : tables, colonnes, types de données, clés et relations. Il définit ce qui est autorisé à être stocké. Le mot s'emploie aussi pour décrire la forme attendue d'un JSON ou d'une API.",
+      "example": "Le schéma de la table users contient id (entier), email (texte unique) et created_at (date).",
+      "see_also": ["migration", "primary-key", "normalization"]
+    },
+    {
+      "id": "static-analysis",
+      "en": "static analysis",
+      "fr": "analyse statique",
+      "category": "testing",
+      "definition": "Examen automatique du code source sans l'exécuter, pour détecter des erreurs, des mauvaises pratiques ou des failles de sécurité. Elle donne un retour rapide pendant l'écriture du code et dans la CI.",
+      "example": "ESLint ou SonarQube signalent une variable jamais utilisée avant même de lancer l'application.",
+      "see_also": ["linter", "formatter", "ci-cd"]
+    },
+    {
+      "id": "formatter",
+      "en": "formatter",
+      "fr": "formateur de code",
+      "category": "devops",
+      "definition": "Outil qui réécrit automatiquement le code selon un style uniforme : indentation, guillemets, retours à la ligne. Il évite les débats de style en équipe et rend les diffs plus lisibles.",
+      "example": "Prettier reformate tous les fichiers à chaque sauvegarde, selon la même configuration pour toute l'équipe.",
+      "see_also": ["linter", "static-analysis"]
+    },
+    {
+      "id": "scope",
+      "en": "scope",
+      "fr": "portée",
+      "category": "frontend",
+      "definition": "Zone du code dans laquelle une variable est accessible. En JavaScript, une variable déclarée avec let ou const n'existe que dans son bloc, alors qu'une variable globale est visible partout. Bien maîtriser la portée évite les conflits de noms et les bugs.",
+      "example": "function f() { let x = 1; } — x n'est pas accessible en dehors de la fonction f.",
+      "see_also": ["closure", "hoisting", "temporal-dead-zone"]
+    },
+    {
+      "id": "temporal-dead-zone",
+      "en": "temporal dead zone (TDZ)",
+      "fr": "zone morte temporelle",
+      "category": "frontend",
+      "definition": "Période entre le début d'un bloc et la ligne où une variable let ou const est déclarée. Pendant cette période, la variable existe mais y accéder déclenche une ReferenceError. C'est ce qui distingue let et const du var.",
+      "example": "console.log(a); let a = 5; provoque une ReferenceError car a est encore dans sa zone morte.",
+      "see_also": ["hoisting", "scope"]
+    },
+    {
+      "id": "higher-order-function",
+      "en": "higher-order function",
+      "fr": "fonction d'ordre supérieur",
+      "category": "frontend",
+      "definition": "Fonction qui prend une autre fonction en paramètre, ou qui en renvoie une. Elle permet de factoriser des comportements : map, filter et reduce en JavaScript en sont les exemples les plus courants.",
+      "example": "[1, 2, 3].map(n => n * 2) renvoie [2, 4, 6] : map reçoit une fonction en argument.",
+      "see_also": ["closure", "callback"]
+    },
+    {
+      "id": "semaphore",
+      "en": "semaphore",
+      "fr": "sémaphore",
+      "category": "backend",
+      "definition": "Mécanisme de synchronisation qui limite le nombre de threads ou de processus pouvant accéder en même temps à une ressource. Contrairement à un mutex qui n'autorise qu'un seul accès, un sémaphore en autorise N.",
+      "example": "Un sémaphore à 5 permet au maximum 5 connexions simultanées à un service externe.",
+      "see_also": ["mutex", "deadlock", "thread-safe"]
+    },
+    {
+      "id": "query-builder",
+      "en": "query builder",
+      "fr": "constructeur de requêtes",
+      "category": "database",
+      "definition": "Outil qui permet d'écrire des requêtes SQL à l'aide de méthodes du langage de programmation plutôt qu'avec du texte brut. Il est plus sûr contre les injections SQL et plus lisible qu'une chaîne concaténée, tout en restant plus proche du SQL qu'un ORM.",
+      "example": "db.select('*').from('users').where('age', '>', 18) avec Knex.",
+      "see_also": ["orm", "sql-injection", "active-record"]
+    },
+    {
+      "id": "active-record",
+      "en": "Active Record",
+      "fr": "enregistrement actif",
+      "category": "database",
+      "definition": "Patron de conception où chaque objet représente une ligne d'une table et sait lui-même se sauvegarder, se modifier ou se supprimer. Il est simple à utiliser mais mélange la logique métier et l'accès aux données.",
+      "example": "user.name = 'Awa'; user.save(); avec Rails ou Laravel Eloquent.",
+      "see_also": ["orm", "query-builder"]
+    },
+    {
+      "id": "same-origin-policy",
+      "en": "same-origin policy",
+      "fr": "politique de même origine",
+      "category": "security",
+      "definition": "Règle de sécurité des navigateurs qui empêche un script chargé depuis un site de lire les données d'un autre site. Deux adresses ont la même origine si elles partagent le même protocole, le même domaine et le même port.",
+      "example": "Un script sur monsite.com ne peut pas lire la réponse de banque.com, sauf si ce serveur l'autorise via CORS.",
+      "see_also": ["cors", "preflight", "xss"]
+    },
+    {
+      "id": "preflight",
+      "en": "preflight request",
+      "fr": "requête de pré-vérification",
+      "category": "web",
+      "definition": "Requête OPTIONS envoyée automatiquement par le navigateur avant certaines requêtes cross-origin, pour demander au serveur s'il autorise la vraie requête. Si le serveur ne répond pas avec les bons en-têtes CORS, la requête est bloquée.",
+      "example": "Un fetch avec l'en-tête Authorization vers une autre origine déclenche d'abord une requête OPTIONS.",
+      "see_also": ["cors", "same-origin-policy", "http-methods"]
+    },
+    {
+      "id": "xss",
+      "en": "XSS (Cross-Site Scripting)",
+      "fr": "injection de script intersites",
+      "category": "security",
+      "definition": "Faille qui permet à un attaquant d'injecter du JavaScript dans une page vue par d'autres utilisateurs. Le script peut voler des cookies ou des sessions. On s'en protège en échappant toujours les données affichées et en utilisant une politique CSP.",
+      "example": "Un commentaire contenant <script>…</script> affiché tel quel dans la page exécute le code de l'attaquant chez chaque visiteur.",
+      "see_also": ["csrf", "sql-injection", "cookie"]
+    },
+    {
+      "id": "token",
+      "en": "token",
+      "fr": "jeton",
+      "category": "security",
+      "definition": "Chaîne de caractères qui prouve l'identité ou les droits de son détenteur, sans renvoyer le mot de passe à chaque requête. Un token est généralement temporaire et peut être révoqué en cas de vol.",
+      "example": "Après la connexion, l'application stocke un token d'accès valable 15 minutes.",
+      "see_also": ["jwt", "authentication", "session"]
+    },
+    {
+      "id": "ci-cd",
+      "en": "CI/CD",
+      "fr": "intégration et livraison continues",
+      "category": "devops",
+      "definition": "Pratique qui automatise la vérification et la mise en ligne du code. L'intégration continue (CI) lance les tests à chaque modification ; la livraison ou le déploiement continu (CD) publie ensuite automatiquement la nouvelle version.",
+      "example": "À chaque push, GitHub Actions exécute les tests et déploie le site si tout est vert.",
+      "see_also": ["pipeline", "deployment", "unit-test"]
+    },
+    {
+      "id": "event-driven",
+      "en": "event-driven",
+      "fr": "piloté par les événements",
+      "category": "backend",
+      "definition": "Architecture où les composants communiquent en émettant et en réagissant à des événements (« commande créée », « paiement reçu »), plutôt qu'en s'appelant directement. Elle réduit le couplage et facilite la montée en charge.",
+      "example": "Quand une commande est payée, un événement déclenche l'envoi de l'email et la mise à jour du stock.",
+      "see_also": ["webhook"]
+    },
+    {
+      "id": "polling",
+      "en": "polling",
+      "fr": "interrogation périodique",
+      "category": "web",
+      "definition": "Technique où le client demande régulièrement au serveur s'il y a du nouveau, par exemple toutes les 5 secondes. Simple à mettre en place, mais moins efficace que les webhooks ou les WebSockets car beaucoup de requêtes ne renvoient rien.",
+      "example": "setInterval(() => fetch('/api/status'), 5000) vérifie l'état d'un traitement toutes les 5 secondes.",
+      "see_also": ["webhook", "websocket", "event-driven"]
+    },
+    {
+      "id": "transpiler",
+      "en": "transpiler",
+      "fr": "transpileur",
+      "category": "frontend",
+      "definition": "Outil qui convertit du code source d'un langage ou d'une version vers un autre de niveau comparable, par exemple du TypeScript ou du JavaScript moderne vers du JavaScript compatible avec d'anciens navigateurs.",
+      "example": "Babel transforme les fonctions fléchées ES6 en fonctions classiques pour les anciens navigateurs.",
+      "see_also": ["polyfill", "bundler"]
+    },
+    {
+      "id": "api",
+      "en": "API",
+      "fr": "interface de programmation",
+      "category": "general",
+      "definition": "Ensemble de règles et de points d'entrée qui permet à un programme d'en utiliser un autre sans connaître son fonctionnement interne. Une API web expose des ressources via des URLs et renvoie le plus souvent du JSON.",
+      "example": "L'API météo renvoie la température de Dakar quand on appelle GET /weather?city=Dakar.",
+      "see_also": ["rest", "endpoint", "graphql"]
+    },
+    {
+      "id": "refactoring",
+      "en": "refactoring",
+      "fr": "refactorisation",
+      "category": "general",
+      "definition": "Amélioration de la structure interne du code sans changer son comportement visible. On refactorise pour le rendre plus lisible, plus simple à maintenir ou plus facile à tester, idéalement avec des tests qui garantissent que rien ne casse.",
+      "example": "Découper une fonction de 200 lignes en cinq petites fonctions bien nommées, sans changer le résultat.",
+      "see_also": ["technical-debt", "legacy", "unit-test"]
+    },
+    {
+      "id": "technical-debt",
+      "en": "technical debt",
+      "fr": "dette technique",
+      "category": "general",
+      "definition": "Coût caché accumulé quand on choisit une solution rapide ou imparfaite plutôt que la meilleure. Comme une dette financière, elle génère des « intérêts » : chaque nouvelle fonctionnalité devient plus lente et plus risquée à ajouter.",
+      "example": "On a livré sans tests pour tenir la date : la dette technique ralentit maintenant chaque correction.",
+      "see_also": ["refactoring", "legacy"]
+    },
+    {
+      "id": "boilerplate",
+      "en": "boilerplate",
+      "fr": "code répétitif / gabarit",
+      "category": "general",
+      "definition": "Code standard qu'il faut écrire presque à l'identique dans de nombreux projets, sans valeur métier propre : configuration, structure de base, imports. Les frameworks et générateurs cherchent à le réduire.",
+      "example": "Un template de projet Express avec la configuration, le routage et les dossiers déjà en place.",
+      "see_also": []
+    },
+    {
+      "id": "dependency",
+      "en": "dependency",
+      "fr": "dépendance",
+      "category": "general",
+      "definition": "Bibliothèque ou paquet externe dont un projet a besoin pour fonctionner. Elle est déclarée dans un fichier comme package.json et installée par un gestionnaire de paquets. Plus il y en a, plus il faut surveiller leurs mises à jour et leur sécurité.",
+      "example": "Le projet dépend d'express : npm install le télécharge dans node_modules.",
+      "see_also": ["breaking-change", "dependency-injection"]
+    },
+    {
+      "id": "runtime",
+      "en": "runtime",
+      "fr": "environnement d'exécution",
+      "category": "general",
+      "definition": "Environnement dans lequel un programme s'exécute, avec les outils nécessaires pour faire tourner le code. Le terme désigne aussi la période pendant laquelle le programme tourne, par opposition à la compilation.",
+      "example": "Node.js est le runtime qui permet d'exécuter du JavaScript en dehors du navigateur.",
+      "see_also": ["dependency"]
+    },
+    {
+      "id": "latency",
+      "en": "latency",
+      "fr": "latence",
+      "category": "general",
+      "definition": "Délai entre l'envoi d'une demande et la réception de la réponse. Elle dépend de la distance, du réseau et du temps de traitement. Réduire la latence rend une application plus réactive, indépendamment de la quantité de données transférées.",
+      "example": "Un serveur à l'autre bout du monde ajoute 200 ms de latence à chaque requête.",
+      "see_also": ["cache", "scalability"]
+    },
+    {
+      "id": "scalability",
+      "en": "scalability",
+      "fr": "capacité de montée en charge",
+      "category": "backend",
+      "definition": "Capacité d'un système à gérer plus d'utilisateurs ou de données en ajoutant des ressources, sans réécriture complète. On peut monter en charge verticalement (serveur plus puissant) ou horizontalement (plus de serveurs).",
+      "example": "Avec un load balancer, on ajoute 3 serveurs le jour des soldes pour absorber le trafic.",
+      "see_also": ["load-balancer", "microservice", "latency"]
+    },
+    {
+      "id": "cache",
+      "en": "cache",
+      "fr": "cache / mémoire tampon",
+      "category": "backend",
+      "definition": "Stockage temporaire de résultats déjà calculés ou déjà téléchargés, pour les resservir plus vite sans refaire le travail. Il accélère les applications mais impose de décider quand les données mises en cache deviennent périmées.",
+      "example": "Le résultat d'une requête SQL lente est gardé 10 minutes en mémoire avec Redis.",
+      "see_also": ["latency", "scalability"]
+    },
+    {
+      "id": "endpoint",
+      "en": "endpoint",
+      "fr": "point d'accès",
+      "category": "web",
+      "definition": "URL précise d'une API qui permet d'effectuer une action ou d'obtenir une ressource. Chaque endpoint est associé à une méthode HTTP et à un comportement défini.",
+      "example": "GET /api/users/42 est l'endpoint qui renvoie les informations de l'utilisateur 42.",
+      "see_also": ["api", "rest", "http-methods"]
+    },
+    {
+      "id": "cookie",
+      "en": "cookie",
+      "fr": "cookie / témoin de connexion",
+      "category": "web",
+      "definition": "Petit fichier texte que le serveur demande au navigateur de stocker et de renvoyer à chaque requête vers ce site. Il sert à conserver une session, des préférences ou à identifier un visiteur.",
+      "example": "Après la connexion, le cookie session_id permet au serveur de reconnaître l'utilisateur sur chaque page.",
+      "see_also": ["session", "header", "xss"]
+    },
+    {
+      "id": "session",
+      "en": "session",
+      "fr": "session",
+      "category": "web",
+      "definition": "Période pendant laquelle un utilisateur est reconnu par un serveur après s'être connecté. Le serveur garde un état associé à un identifiant, généralement transmis par cookie, et le supprime à la déconnexion ou à l'expiration.",
+      "example": "Après 30 minutes d'inactivité, la session expire et l'utilisateur doit se reconnecter.",
+      "see_also": ["cookie", "authentication", "token"]
+    },
+    {
+      "id": "http-status-code",
+      "en": "HTTP status code",
+      "fr": "code de statut HTTP",
+      "category": "web",
+      "definition": "Nombre à trois chiffres renvoyé par le serveur pour indiquer le résultat d'une requête. 2xx signifie succès, 3xx redirection, 4xx erreur du client et 5xx erreur du serveur.",
+      "example": "200 OK : tout s'est bien passé ; 404 : ressource introuvable ; 500 : erreur interne du serveur.",
+      "see_also": ["endpoint", "rest", "header"]
+    },
+    {
+      "id": "websocket",
+      "en": "WebSocket",
+      "fr": "connexion bidirectionnelle persistante",
+      "category": "web",
+      "definition": "Protocole qui ouvre une connexion durable entre le navigateur et le serveur, dans laquelle les deux peuvent s'envoyer des messages à tout moment. Il est idéal pour les applications en temps réel comme les chats ou les notifications.",
+      "example": "Un chat utilise un WebSocket pour recevoir instantanément les nouveaux messages sans recharger la page.",
+      "see_also": ["polling", "webhook", "event-driven"]
+    },
+    {
+      "id": "graphql",
+      "en": "GraphQL",
+      "fr": "langage de requête pour API",
+      "category": "web",
+      "definition": "Langage de requête pour les APIs où le client décrit précisément les données dont il a besoin et les reçoit en une seule requête. Il évite de recevoir trop de données (over-fetching) ou de multiplier les appels, contrairement à une API REST classique.",
+      "example": "query { user(id: 42) { name email } } ne renvoie que le nom et l'email.",
+      "see_also": ["rest", "api", "endpoint"]
+    },
+    {
+      "id": "rate-limiting",
+      "en": "rate limiting",
+      "fr": "limitation de débit",
+      "category": "security",
+      "definition": "Mécanisme qui restreint le nombre de requêtes qu'un client peut envoyer dans un temps donné. Il protège un serveur contre les abus, les attaques par force brute et la surcharge.",
+      "example": "L'API accepte 100 requêtes par minute par clé ; au-delà elle répond 429 Too Many Requests.",
+      "see_also": ["http-status-code", "authentication", "scalability"]
+    },
+    {
+      "id": "microservice",
+      "en": "microservice",
+      "fr": "microservice",
+      "category": "backend",
+      "definition": "Architecture où une application est découpée en petits services indépendants, chacun responsable d'une fonction précise et communiquant via des APIs. On peut les développer, déployer et mettre à l'échelle séparément, au prix d'une complexité accrue.",
+      "example": "Une boutique en ligne avec un service pour les paiements, un autre pour le catalogue et un autre pour les emails.",
+      "see_also": ["monolith", "api", "docker"]
+    },
+    {
+      "id": "monolith",
+      "en": "monolith",
+      "fr": "application monolithique",
+      "category": "backend",
+      "definition": "Application où toutes les fonctionnalités sont regroupées dans un seul programme déployé en bloc. Plus simple à développer et à déployer au départ, elle devient plus difficile à faire évoluer quand elle grossit.",
+      "example": "Un site e-commerce dont le catalogue, le panier et les paiements sont dans le même projet Laravel.",
+      "see_also": ["microservice", "scalability"]
+    },
+    {
+      "id": "load-balancer",
+      "en": "load balancer",
+      "fr": "répartiteur de charge",
+      "category": "devops",
+      "definition": "Composant qui répartit les requêtes entrantes entre plusieurs serveurs pour éviter qu'un seul soit surchargé. Il améliore la disponibilité : si un serveur tombe, le trafic est redirigé vers les autres.",
+      "example": "Nginx répartit les visiteurs entre trois instances de l'application.",
+      "see_also": ["scalability", "docker", "kubernetes"]
+    },
+    {
+      "id": "dependency-injection",
+      "en": "dependency injection",
+      "fr": "injection de dépendances",
+      "category": "backend",
+      "definition": "Technique où un objet reçoit de l'extérieur les composants dont il a besoin au lieu de les créer lui-même. Le code devient plus modulaire et beaucoup plus facile à tester, car on peut injecter de fausses dépendances.",
+      "example": "Le service reçoit un dépôt de données en paramètre : en test, on lui passe un mock à la place de la vraie base.",
+      "see_also": ["mock", "unit-test", "factory"]
+    },
+    {
+      "id": "dom",
+      "en": "DOM (Document Object Model)",
+      "fr": "modèle objet du document",
+      "category": "frontend",
+      "definition": "Représentation d'une page HTML sous forme d'arbre d'objets que JavaScript peut lire et modifier. Chaque balise devient un nœud ; changer le DOM met à jour ce que l'utilisateur voit.",
+      "example": "document.querySelector('h1').textContent = 'Bonjour' change le titre de la page.",
+      "see_also": ["virtual-dom", "component"]
+    },
+    {
+      "id": "virtual-dom",
+      "en": "virtual DOM",
+      "fr": "DOM virtuel",
+      "category": "frontend",
+      "definition": "Copie légère du DOM gardée en mémoire par des bibliothèques comme React. À chaque changement d'état, elle compare l'ancienne et la nouvelle version, puis ne met à jour dans le vrai DOM que ce qui a réellement changé, ce qui est plus rapide.",
+      "example": "React met à jour uniquement le compteur qui change, pas toute la page.",
+      "see_also": ["dom", "component", "state"]
+    },
+    {
+      "id": "component",
+      "en": "component",
+      "fr": "composant",
+      "category": "frontend",
+      "definition": "Brique réutilisable d'interface qui regroupe l'affichage, le style et la logique d'un élément (bouton, carte, formulaire). Une page s'assemble en combinant des composants, ce qui évite de dupliquer le code.",
+      "example": "Un composant <ProductCard /> est utilisé pour chaque produit de la liste.",
+      "see_also": ["state", "virtual-dom", "dom"]
+    },
+    {
+      "id": "state",
+      "en": "state",
+      "fr": "état",
+      "category": "frontend",
+      "definition": "Données qui décrivent la situation actuelle d'un composant ou d'une application et qui peuvent changer au fil du temps : texte saisi, panier, utilisateur connecté. Quand l'état change, l'interface se met à jour.",
+      "example": "const [count, setCount] = useState(0); — count est l'état du compteur.",
+      "see_also": ["component", "virtual-dom"]
+    },
+    {
+      "id": "debounce",
+      "en": "debounce",
+      "fr": "anti-rebond",
+      "category": "frontend",
+      "definition": "Technique qui retarde l'exécution d'une fonction tant que l'événement continue de se produire. Elle ne s'exécute qu'une fois que l'utilisateur a cessé d'agir pendant un délai donné, ce qui évite des appels inutiles.",
+      "example": "La recherche n'interroge l'API que 300 ms après la dernière frappe de l'utilisateur.",
+      "see_also": ["throttle", "higher-order-function"]
+    },
+    {
+      "id": "throttle",
+      "en": "throttle",
+      "fr": "limitation de fréquence",
+      "category": "frontend",
+      "definition": "Technique qui limite une fonction à une exécution au maximum par intervalle de temps, même si l'événement se déclenche en continu. Contrairement au debounce, elle s'exécute régulièrement pendant l'action.",
+      "example": "Pendant le défilement, la position est calculée au maximum une fois toutes les 100 ms.",
+      "see_also": ["debounce", "latency"]
+    },
+    {
+      "id": "lazy-loading",
+      "en": "lazy loading",
+      "fr": "chargement différé",
+      "category": "frontend",
+      "definition": "Technique qui charge une ressource (image, composant, module) seulement quand elle devient nécessaire, par exemple quand elle entre dans l'écran. Elle accélère le premier affichage et économise de la bande passante.",
+      "example": "<img src=\"photo.jpg\" loading=\"lazy\"> ne télécharge l'image que lorsqu'on s'en approche en défilant.",
+      "see_also": ["bundler", "spa"]
+    },
+    {
+      "id": "spa",
+      "en": "SPA (Single Page Application)",
+      "fr": "application monopage",
+      "category": "frontend",
+      "definition": "Application web qui charge une seule page HTML puis met à jour son contenu avec JavaScript, sans recharger toute la page à chaque navigation. Elle donne une impression de fluidité, mais demande une attention particulière au référencement et au premier chargement.",
+      "example": "Gmail ou Trello changent d'écran sans rechargement complet de la page.",
+      "see_also": ["ssr", "component", "lazy-loading"]
+    },
+    {
+      "id": "ssr",
+      "en": "SSR (Server-Side Rendering)",
+      "fr": "rendu côté serveur",
+      "category": "frontend",
+      "definition": "Technique où le serveur génère le HTML complet de la page avant de l'envoyer au navigateur, au lieu de laisser le navigateur le construire avec JavaScript. Le contenu s'affiche plus vite et il est mieux lu par les moteurs de recherche.",
+      "example": "Next.js génère la page produit sur le serveur, puis le navigateur la rend interactive.",
+      "see_also": ["spa", "lazy-loading"]
+    },
+    {
+      "id": "bundler",
+      "en": "bundler",
+      "fr": "empaqueteur",
+      "category": "frontend",
+      "definition": "Outil qui regroupe de nombreux fichiers du projet (JavaScript, CSS, images) en quelques fichiers optimisés pour le navigateur. Il résout aussi les imports, minifie le code et supprime ce qui est inutilisé.",
+      "example": "Vite ou Webpack produisent un fichier main.js minifié prêt à être déployé.",
+      "see_also": ["transpiler", "lazy-loading", "dependency"]
+    },
+    {
+      "id": "index",
+      "en": "index",
+      "fr": "index",
+      "category": "database",
+      "definition": "Structure qui accélère la recherche dans une table, comme l'index d'un livre. Sans index, la base parcourt toutes les lignes ; avec un index sur la bonne colonne, elle trouve le résultat presque instantanément, au prix d'écritures un peu plus lentes.",
+      "example": "CREATE INDEX idx_users_email ON users(email); accélère la recherche d'un utilisateur par son email.",
+      "see_also": ["primary-key", "join", "schema"]
+    },
+    {
+      "id": "join",
+      "en": "join",
+      "fr": "jointure",
+      "category": "database",
+      "definition": "Opération SQL qui combine les lignes de deux tables en s'appuyant sur une colonne commune, généralement une clé étrangère. Elle permet de récupérer en une requête des données réparties dans plusieurs tables.",
+      "example": "SELECT * FROM orders JOIN users ON orders.user_id = users.id; renvoie chaque commande avec son client.",
+      "see_also": ["primary-key", "normalization", "index"]
+    },
+    {
+      "id": "primary-key",
+      "en": "primary key",
+      "fr": "clé primaire",
+      "category": "database",
+      "definition": "Colonne, ou ensemble de colonnes, qui identifie de façon unique chaque ligne d'une table. Elle ne peut être ni vide ni dupliquée. Les autres tables s'y réfèrent avec une clé étrangère.",
+      "example": "La colonne id de la table users est sa clé primaire : chaque utilisateur a un id différent.",
+      "see_also": ["join", "index", "schema"]
+    },
+    {
+      "id": "normalization",
+      "en": "normalization",
+      "fr": "normalisation",
+      "category": "database",
+      "definition": "Méthode d'organisation d'une base de données qui répartit les informations en plusieurs tables pour éviter les doublons et les incohérences. Chaque donnée n'est stockée qu'à un seul endroit.",
+      "example": "Au lieu de répéter l'adresse du client dans chaque commande, on la stocke une fois dans la table clients.",
+      "see_also": ["schema", "join", "primary-key"]
+    },
+    {
+      "id": "docker",
+      "en": "Docker",
+      "fr": "Docker (conteneurisation)",
+      "category": "devops",
+      "definition": "Outil qui emballe une application avec tout ce dont elle a besoin (système, bibliothèques, configuration) dans un conteneur. Elle fonctionne alors de la même façon sur n'importe quelle machine, ce qui supprime le fameux « ça marche chez moi ».",
+      "example": "docker run -p 3000:3000 mon-app lance l'application dans un conteneur isolé.",
+      "see_also": ["container", "kubernetes", "deployment"]
+    },
+    {
+      "id": "container",
+      "en": "container",
+      "fr": "conteneur",
+      "category": "devops",
+      "definition": "Environnement isolé et léger qui exécute une application avec ses dépendances. Contrairement à une machine virtuelle, il partage le noyau du système hôte, ce qui le rend rapide à démarrer et peu gourmand.",
+      "example": "La base de données et l'API tournent chacune dans leur conteneur sur le même serveur.",
+      "see_also": ["docker", "kubernetes", "microservice"]
+    },
+    {
+      "id": "kubernetes",
+      "en": "Kubernetes",
+      "fr": "orchestrateur de conteneurs",
+      "category": "devops",
+      "definition": "Plateforme qui automatise le déploiement, la mise à l'échelle et la supervision de nombreux conteneurs. Elle redémarre ceux qui plantent et répartit la charge entre les machines.",
+      "example": "Kubernetes lance automatiquement 5 copies de l'API et en remplace une si elle s'arrête.",
+      "see_also": ["docker", "container", "load-balancer"]
+    },
+    {
+      "id": "deployment",
+      "en": "deployment",
+      "fr": "déploiement",
+      "category": "devops",
+      "definition": "Action de mettre une nouvelle version d'une application à disposition des utilisateurs, sur un serveur ou un hébergeur. Un bon déploiement est automatisé, reproductible et permet un retour arrière rapide.",
+      "example": "Après validation de la PR, le déploiement en production se lance automatiquement.",
+      "see_also": ["ci-cd", "pipeline", "rollback"]
+    },
+    {
+      "id": "branch",
+      "en": "branch",
+      "fr": "branche",
+      "category": "git",
+      "definition": "Ligne de développement parallèle dans Git qui permet de travailler sur une fonctionnalité ou une correction sans toucher au code principal. Une fois le travail terminé, on la fusionne dans la branche principale.",
+      "example": "git checkout -b feat/page-contact crée une branche pour développer la page de contact.",
+      "see_also": ["commit", "merge-conflict", "pull-request"]
+    },
+    {
+      "id": "merge-conflict",
+      "en": "merge conflict",
+      "fr": "conflit de fusion",
+      "category": "git",
+      "definition": "Situation où Git ne peut pas fusionner automatiquement deux branches parce que les mêmes lignes ont été modifiées de façons différentes. Il faut alors choisir à la main quelle version conserver.",
+      "example": "Deux personnes ont modifié la même ligne de index.html : Git signale un conflit avec des marqueurs <<<<<<<.",
+      "see_also": ["branch", "rebase", "pull-request"]
+    },
+    {
+      "id": "pull-request",
+      "en": "pull request",
+      "fr": "demande de fusion",
+      "category": "git",
+      "definition": "Proposition de fusionner les modifications d'une branche dans une autre, sur des plateformes comme GitHub. Elle permet à l'équipe de relire le code, de commenter et de lancer les tests avant l'intégration.",
+      "example": "J'ouvre une pull request pour ajouter la page de connexion ; deux collègues la relisent avant le merge.",
+      "see_also": ["branch", "commit", "ci-cd"]
+    },
+    {
+      "id": "rebase",
+      "en": "rebase",
+      "fr": "rebasage",
+      "category": "git",
+      "definition": "Commande Git qui rejoue les commits d'une branche au-dessus d'une autre, pour obtenir un historique linéaire et propre. Elle réécrit l'historique : on évite donc de l'utiliser sur des branches déjà partagées.",
+      "example": "git rebase main replace les commits de ma branche au-dessus des dernières modifications de main.",
+      "see_also": ["branch", "merge-conflict", "commit"]
+    },
+    {
+      "id": "unit-test",
+      "en": "unit test",
+      "fr": "test unitaire",
+      "category": "testing",
+      "definition": "Test automatique qui vérifie le bon fonctionnement d'une petite portion de code, généralement une fonction, de manière isolée. Rapide à exécuter, il détecte rapidement les régressions lors des modifications.",
+      "example": "expect(add(2, 3)).toBe(5); vérifie qu'une fonction add renvoie bien 5.",
+      "see_also": ["mock", "tdd", "fixture"]
+    },
+    {
+      "id": "mock",
+      "en": "mock",
+      "fr": "simulacre / faux objet",
+      "category": "testing",
+      "definition": "Faux objet qui remplace une vraie dépendance (base de données, API externe, envoi d'email) pendant un test. Il rend les tests rapides et prévisibles, et permet de vérifier que le code appelle bien la dépendance comme prévu.",
+      "example": "On remplace l'envoi réel d'email par un mock et on vérifie qu'il a été appelé une fois.",
+      "see_also": ["unit-test", "dependency-injection", "fixture"]
+    },
+    {
+      "id": "tdd",
+      "en": "TDD (Test-Driven Development)",
+      "fr": "développement piloté par les tests",
+      "category": "testing",
+      "definition": "Méthode où l'on écrit d'abord un test qui échoue, puis le code minimal pour qu'il passe, puis on améliore le code. Ce cycle (rouge, vert, refactor) aide à concevoir un code simple et déjà testé.",
+      "example": "J'écris le test « un panier vide vaut 0 € », je le vois échouer, puis j'écris la fonction.",
+      "see_also": ["unit-test", "refactoring", "mock"]
+    },
+    {
+      "id": "authentication",
+      "en": "authentication",
+      "fr": "authentification",
+      "category": "security",
+      "definition": "Processus qui vérifie l'identité d'un utilisateur : savoir qui il est, par exemple avec un mot de passe, un code à usage unique ou une clé. Il ne faut pas la confondre avec l'autorisation, qui détermine ce qu'il a le droit de faire.",
+      "example": "L'utilisateur saisit son email et son mot de passe ; le serveur vérifie qu'ils sont corrects.",
+      "see_also": ["authorization", "token", "session"]
+    },
+    {
+      "id": "authorization",
+      "en": "authorization",
+      "fr": "autorisation",
+      "category": "security",
+      "definition": "Processus qui détermine ce qu'un utilisateur déjà identifié a le droit de faire ou de consulter. Il intervient après l'authentification, souvent via des rôles ou des permissions.",
+      "example": "Un utilisateur simple peut lire les articles, mais seul un administrateur peut les supprimer.",
+      "see_also": ["authentication", "jwt", "token"]
+    },
+    {
+      "id": "hashing",
+      "en": "hashing",
+      "fr": "hachage",
+      "category": "security",
+      "definition": "Transformation d'une donnée en une empreinte de taille fixe, à sens unique : on ne peut pas retrouver l'original à partir de l'empreinte. On l'utilise pour stocker les mots de passe sans jamais les conserver en clair.",
+      "example": "On stocke le hash bcrypt du mot de passe ; à la connexion, on compare le hash du mot de passe saisi.",
+      "see_also": ["authentication", "token", "sql-injection"]
+    },
+    {
+      "id": "sql-injection",
+      "en": "SQL injection",
+      "fr": "injection SQL",
+      "category": "security",
+      "definition": "Attaque où un utilisateur glisse du code SQL malveillant dans un champ de saisie pour manipuler la requête exécutée par la base. Elle peut exposer ou détruire des données. On la prévient avec des requêtes paramétrées.",
+      "example": "Saisir ' OR 1=1 -- dans un champ de connexion peut contourner la vérification si la requête est mal construite.",
+      "see_also": ["xss", "orm", "query-builder"]
     }
   ]
 }
