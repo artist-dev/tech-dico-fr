@@ -184,7 +184,7 @@
     {
       "id": "legacy",
       "en": "legacy",
-      "fr": "héritage / ancien code",
+      "fr": "code hérité / ancien code",
       "category": "general",
       "definition": "Se dit d'un code, d'un système ou d'une technologie ancienne qui fonctionne encore et reste en production, mais qui est difficile à faire évoluer. On le conserve souvent parce que le remplacer coûterait trop cher ou serait risqué.",
       "example": "Le module de facturation est du code legacy écrit il y a 15 ans : personne n'ose y toucher sans tests.",
@@ -339,7 +339,7 @@
       "en": "formatter",
       "fr": "formateur de code",
       "category": "devops",
-      "definition": "Outil qui réécrit automatiquement le code selon un style uniforme : indentation, guillemets, retours à la ligne. Il évite les débats de style en équipe et rend les diffs plus lisibles.",
+      "definition": "Outil qui réécrit automatiquement le code selon un style uniforme : indentation, guillemets, retours à la ligne. Il évite les débats de style en équipe et rend plus lisibles les différences entre deux versions du code.",
       "example": "Prettier reformate tous les fichiers à chaque sauvegarde, selon la même configuration pour toute l'équipe.",
       "see_also": ["linter", "static-analysis"]
     },
@@ -465,7 +465,7 @@
       "en": "transpiler",
       "fr": "transpileur",
       "category": "frontend",
-      "definition": "Outil qui convertit du code source d'un langage ou d'une version vers un autre de niveau comparable, par exemple du TypeScript ou du JavaScript moderne vers du JavaScript compatible avec d'anciens navigateurs. Cela permet d'utiliser des syntaxes récentes sans attendre que tous les navigateurs les prennent en charge.",
+      "definition": "Outil qui convertit du code source d'un langage ou d'une version vers un autre de niveau comparable, par exemple du TypeScript vers du JavaScript, ou du JavaScript moderne vers une version compatible avec d'anciens navigateurs. Dans ce second cas, cela permet d'utiliser des syntaxes récentes sans attendre que tous les navigateurs les prennent en charge.",
       "example": "Babel transforme les fonctions fléchées d'ES6 (la syntaxe =>) en fonctions classiques pour les anciens navigateurs.",
       "see_also": ["polyfill", "bundler"]
     },
@@ -735,7 +735,7 @@
       "en": "bundler",
       "fr": "empaqueteur",
       "category": "frontend",
-      "definition": "Outil qui regroupe de nombreux fichiers du projet (JavaScript, CSS, images) en quelques fichiers optimisés pour le navigateur. Il résout aussi les imports, minifie le code et supprime ce qui est inutilisé.",
+      "definition": "Outil qui regroupe de nombreux fichiers du projet (JavaScript, CSS, images) en quelques fichiers optimisés pour le navigateur. Il résout aussi les imports, minifie le code (en réduit la taille) et supprime ce qui est inutilisé.",
       "example": "Vite ou Webpack produisent un fichier main.js minifié prêt à être déployé.",
       "see_also": ["transpiler", "lazy-loading", "dependency"]
     },
@@ -780,7 +780,7 @@
       "en": "Docker",
       "fr": "Docker (conteneurisation)",
       "category": "devops",
-      "definition": "Outil qui emballe une application avec tout ce dont elle a besoin (système, bibliothèques, configuration) dans un conteneur. L'application fonctionne alors de la même façon sur n'importe quelle machine, ce qui supprime le fameux « ça marche chez moi ».",
+      "definition": "Outil qui emballe une application avec tout ce dont elle a besoin (outils système, bibliothèques, configuration) dans un conteneur. L'application fonctionne alors de la même façon sur n'importe quelle machine, ce qui supprime le fameux « ça marche chez moi ».",
       "example": "docker run -p 3000:3000 mon-app lance l'application dans un conteneur isolé.",
       "see_also": ["container", "kubernetes", "deployment"]
     },
@@ -897,7 +897,7 @@
       "en": "hashing",
       "fr": "hachage",
       "category": "security",
-      "definition": "Transformation d'une donnée en une empreinte de taille fixe, à sens unique : on ne peut pas retrouver l'original à partir de l'empreinte. On l'utilise pour stocker les mots de passe sans jamais les conserver en clair, avec un algorithme lent et salé (bcrypt, Argon2).",
+      "definition": "Transformation d'une donnée en une empreinte de taille fixe, à sens unique : on ne peut pas retrouver l'original à partir de l'empreinte. On l'utilise pour stocker les mots de passe sans jamais les conserver en clair, avec un algorithme lent et salé, c'est-à-dire avec une donnée aléatoire ajoutée avant le hachage (bcrypt, Argon2).",
       "example": "On stocke le hash bcrypt du mot de passe ; à la connexion, on compare le hash du mot de passe saisi.",
       "see_also": ["authentication", "token"]
     },
