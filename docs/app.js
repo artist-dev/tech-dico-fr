@@ -46,6 +46,7 @@ var etat = {
   termesFiltrés:    [],   /* Termes après application de la recherche et du filtre */
   categorieActive:  'all', /* Catégorie sélectionnée ('all' = toutes) */
   texteRecherche:   '',   /* Texte saisi dans la barre de recherche */
+  idCible:          null, /* id du terme ouvert via « Voir aussi » (null = aucun) */
   pageActuelle:     1     /* Page de pagination actuellement affichée */
 };
 
@@ -93,6 +94,16 @@ function trierParAlpha(termes) {
 }
 
 /*
+ * Retourne le terme dont l'id est donné, ou null s'il n'existe pas.
+ */
+function trouverTermeParId(id) {
+  for (var i = 0; i < etat.tousLesTermes.length; i++) {
+    if (etat.tousLesTermes[i].id === id) return etat.tousLesTermes[i];
+  }
+  return null;
+}
+
+/*
  * Extrait la liste des catégories uniques présentes dans les termes.
  * Retourne un tableau trié.
  */
@@ -127,6 +138,9 @@ function appliquerFiltres() {
     /* Filtre par catégorie */
     var bonneCategorie = (categorie === 'all') || (terme.category === categorie);
     if (!bonneCategorie) return false;
+
+    /* Renvoi « Voir aussi » : on n'affiche que la fiche visée, trouvée par son id */
+    if (etat.idCible !== null) return terme.id === etat.idCible;
 
     /* Si pas de texte, on passe directement */
     if (texte === '') return true;
@@ -200,6 +214,7 @@ function construireFiltres(categories) {
   conteneur.querySelectorAll('[data-category]').forEach(function(btn) {
     btn.addEventListener('click', function() {
       etat.categorieActive = btn.dataset.category;
+      etat.idCible = null;
       appliquerFiltres();
       mettreAJourBoutonsFiltres();
     });
@@ -230,7 +245,12 @@ function creerCarteTerme(terme, recherche) {
   var voirAussi = '';
   if (terme.see_also && terme.see_also.length > 0) {
     var tags = terme.see_also.map(function(id) {
-      return '<button class="see-also-tag" data-search="' + echapperHtml(id) + '" title="Rechercher ' + echapperHtml(id) + '">' + echapperHtml(id) + '</button>';
+      var cible = trouverTermeParId(id);
+      /* Fiche absente : étiquette inactive, pas de bouton cliquable */
+      if (!cible) {
+        return '<span class="see-also-tag see-also-tag--inactive" title="Fiche pas encore disponible">' + echapperHtml(id) + '</span>';
+      }
+      return '<button class="see-also-tag" data-voir-id="' + echapperHtml(id) + '" title="Ouvrir la fiche ' + echapperHtml(cible.en) + '">' + echapperHtml(id) + '</button>';
     }).join('');
     voirAussi = '<div class="term-card__see-also"><span class="term-card__see-also-label">Voir aussi :</span>' + tags + '</div>';
   }
@@ -274,12 +294,14 @@ function afficherTermes() {
   }).join('');
 
   /* Attacher les clics sur les tags "voir aussi" */
-  grille.querySelectorAll('[data-search]').forEach(function(tag) {
+  grille.querySelectorAll('[data-voir-id]').forEach(function(tag) {
     tag.addEventListener('click', function() {
+      var cible = trouverTermeParId(tag.dataset.voirId);
       var input = document.getElementById('search-input');
-      if (input) {
-        input.value = tag.dataset.search;
-        etat.texteRecherche = tag.dataset.search;
+      if (cible && input) {
+        input.value = cible.en;
+        etat.texteRecherche = cible.en;
+        etat.idCible = cible.id;
         etat.categorieActive = 'all';
         appliquerFiltres();
         mettreAJourBoutonsFiltres();
@@ -366,6 +388,7 @@ function initialiserEvenements() {
   if (inputRecherche) {
     inputRecherche.addEventListener('input', function() {
       etat.texteRecherche = inputRecherche.value;
+      etat.idCible = null; /* une saisie libre annule le renvoi « Voir aussi » */
       appliquerFiltres();
     });
   }

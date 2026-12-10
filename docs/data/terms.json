@@ -258,7 +258,7 @@
       "en": "JWT (JSON Web Token)",
       "fr": "jeton web JSON",
       "category": "security",
-      "definition": "Jeton compact et signé qui contient des informations (identité, droits, date d'expiration) encodées en JSON. Le serveur peut vérifier son authenticité sans consulter la base de données, ce qui en fait un format courant pour l'authentification d'APIs.",
+      "definition": "Jeton compact qui contient des informations (identité, droits, date d'expiration) encodées en JSON. Un JWT peut être signé ou chiffré : un jeton signé n'est pas pour autant chiffré, son contenu reste lisible par quiconque le possède. Le serveur peut vérifier l'authenticité d'un jeton signé sans consulter la base de données, ce qui en fait un format courant pour l'authentification d'APIs.",
       "example": "Après la connexion, le serveur renvoie un JWT que le client place dans l'en-tête Authorization: Bearer <jwt>.",
       "see_also": ["token", "authentication", "payload"]
     },
@@ -438,7 +438,7 @@
       "en": "CI/CD",
       "fr": "intégration et livraison continues",
       "category": "devops",
-      "definition": "Pratique qui automatise la vérification et la mise en ligne du code. L'intégration continue (CI) lance les tests à chaque modification ; la livraison ou le déploiement continu (CD) publie ensuite automatiquement la nouvelle version.",
+      "definition": "Pratique qui automatise la vérification et la mise en ligne du code. L'intégration continue (CI) lance les tests à chaque modification ; la livraison continue garde ensuite chaque version prête à être mise en production, tandis que le déploiement continu automatise aussi cette dernière étape.",
       "example": "À chaque push, GitHub Actions exécute les tests et déploie le site si tout est vert.",
       "see_also": ["pipeline", "deployment", "unit-test"]
     },
