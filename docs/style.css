@@ -537,6 +537,9 @@ mark {
   margin-top: var(--space-8);
   flex-wrap: wrap;
 }
+.pagination[hidden] {
+  display: none; /* sinon display:flex l'emporte sur l'attribut hidden */
+}
 .pagination__info {
   font-size: 0.8125rem;
   color: var(--color-text-muted);
