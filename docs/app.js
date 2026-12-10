@@ -172,9 +172,20 @@ function surlignerTexte(texte, recherche) {
   if (!recherche || recherche.trim() === '') return echapperHtml(texte);
 
   var motifEscape = recherche.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  var regex = new RegExp('(' + motifEscape + ')', 'gi');
+  var regex = new RegExp(motifEscape, 'gi');
 
-  return echapperHtml(texte).replace(regex, '<mark>$1</mark>');
+  /* On cherche dans le texte brut, puis on échappe chaque morceau : ainsi la
+     recherche ne peut pas tomber au milieu d'une entité HTML (&#39;, &quot;…). */
+  var resultat = '';
+  var dernier = 0;
+  var trouve;
+  while ((trouve = regex.exec(texte)) !== null) {
+    if (trouve[0] === '') { regex.lastIndex++; continue; }
+    resultat += echapperHtml(texte.slice(dernier, trouve.index))
+      + '<mark>' + echapperHtml(trouve[0]) + '</mark>';
+    dernier = trouve.index + trouve[0].length;
+  }
+  return resultat + echapperHtml(texte.slice(dernier));
 }
 
 /*
@@ -184,7 +195,9 @@ function surlignerTexte(texte, recherche) {
 function echapperHtml(texte) {
   var div = document.createElement('div');
   div.appendChild(document.createTextNode(texte));
-  return div.innerHTML;
+  /* innerHTML n'échappe pas les guillemets : on le fait pour pouvoir
+     utiliser le résultat dans un attribut HTML (title="…", data-…="…"). */
+  return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 
@@ -248,14 +261,14 @@ function creerCarteTerme(terme, recherche) {
       var cible = trouverTermeParId(id);
       /* Fiche absente : étiquette inactive, pas de bouton cliquable */
       if (!cible) {
-        return '<span class="see-also-tag see-also-tag--inactive" title="Fiche pas encore disponible">' + echapperHtml(id) + '</span>';
+        return '<span class="see-also-tag see-also-tag--inactive">' + echapperHtml(id) + '<span class="sr-only"> (fiche pas encore disponible)</span></span>';
       }
       return '<button class="see-also-tag" data-voir-id="' + echapperHtml(id) + '" title="Ouvrir la fiche ' + echapperHtml(cible.en) + '">' + echapperHtml(id) + '</button>';
     }).join('');
     voirAussi = '<div class="term-card__see-also"><span class="term-card__see-also-label">Voir aussi :</span>' + tags + '</div>';
   }
 
-  return '<article class="term-card" role="listitem" id="terme-' + echapperHtml(terme.id) + '">'
+  return '<article class="term-card" role="listitem" tabindex="-1" id="terme-' + echapperHtml(terme.id) + '">'
     + '<div class="term-card__header">'
     +   '<span class="term-card__en">' + surlignerTexte(terme.en, recherche) + '</span>'
     +   badge
@@ -305,7 +318,10 @@ function afficherTermes() {
         etat.categorieActive = 'all';
         appliquerFiltres();
         mettreAJourBoutonsFiltres();
-        input.focus();
+        /* Le bouton cliqué disparaît avec le nouvel affichage : on place le focus
+           sur la fiche ouverte (le clavier continue depuis elle, sans piège). */
+        var carte = document.getElementById('terme-' + cible.id);
+        if (carte) carte.focus();
       }
     });
   });

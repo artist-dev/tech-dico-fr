@@ -449,10 +449,14 @@ kbd {
 .see-also-tag--inactive,
 .see-also-tag--inactive:hover {
   cursor: default;
-  opacity: 0.55;
+  font-style: italic;
   color: var(--color-text-secondary);
   border-style: dashed;
   border-color: var(--color-border);
+}
+.term-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 

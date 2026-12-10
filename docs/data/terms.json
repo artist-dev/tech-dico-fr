@@ -438,7 +438,7 @@
       "en": "CI/CD",
       "fr": "intégration et livraison continues",
       "category": "devops",
-      "definition": "Pratique qui automatise la vérification et la mise en ligne du code. L'intégration continue (CI) lance les tests à chaque modification ; la livraison continue garde ensuite chaque version prête à être mise en production, tandis que le déploiement continu automatise aussi cette dernière étape.",
+      "definition": "Pratique qui automatise la vérification et la mise en production du code. L'intégration continue (CI) lance les tests à chaque modification ; la livraison continue garde ensuite chaque version prête à être mise en production, tandis que le déploiement continu automatise aussi cette dernière étape.",
       "example": "À chaque push, GitHub Actions exécute les tests et déploie le site si tout est vert.",
       "see_also": ["pipeline", "deployment", "unit-test"]
     },
@@ -465,7 +465,7 @@
       "en": "transpiler",
       "fr": "transpileur",
       "category": "frontend",
-      "definition": "Outil qui convertit du code source d'un langage ou d'une version vers un autre de niveau comparable, par exemple du TypeScript ou du JavaScript moderne vers du JavaScript compatible avec d'anciens navigateurs.",
+      "definition": "Outil qui convertit du code source d'un langage ou d'une version vers un autre de niveau comparable, par exemple du TypeScript ou du JavaScript moderne vers du JavaScript compatible avec d'anciens navigateurs. Cela permet d'utiliser des syntaxes récentes sans attendre que tous les navigateurs les prennent en charge.",
       "example": "Babel transforme les fonctions fléchées ES6 en fonctions classiques pour les anciens navigateurs.",
       "see_also": ["polyfill", "bundler"]
     },
@@ -780,7 +780,7 @@
       "en": "Docker",
       "fr": "Docker (conteneurisation)",
       "category": "devops",
-      "definition": "Outil qui emballe une application avec tout ce dont elle a besoin (système, bibliothèques, configuration) dans un conteneur. Elle fonctionne alors de la même façon sur n'importe quelle machine, ce qui supprime le fameux « ça marche chez moi ».",
+      "definition": "Outil qui emballe une application avec tout ce dont elle a besoin (système, bibliothèques, configuration) dans un conteneur. L'application fonctionne alors de la même façon sur n'importe quelle machine, ce qui supprime le fameux « ça marche chez moi ».",
       "example": "docker run -p 3000:3000 mon-app lance l'application dans un conteneur isolé.",
       "see_also": ["container", "kubernetes", "deployment"]
     },
@@ -852,7 +852,7 @@
       "en": "unit test",
       "fr": "test unitaire",
       "category": "testing",
-      "definition": "Test automatique qui vérifie le bon fonctionnement d'une petite portion de code, généralement une fonction, de manière isolée. Rapide à exécuter, il détecte rapidement les régressions lors des modifications.",
+      "definition": "Test automatique qui vérifie le bon fonctionnement d'une petite portion de code, généralement une fonction, de manière isolée. Rapide à exécuter, il permet de repérer tôt les régressions lors des modifications.",
       "example": "expect(add(2, 3)).toBe(5); vérifie qu'une fonction add renvoie bien 5.",
       "see_also": ["mock", "tdd", "fixture"]
     },
