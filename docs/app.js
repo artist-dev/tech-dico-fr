@@ -268,9 +268,9 @@ function creerCarteTerme(terme, recherche) {
     voirAussi = '<div class="term-card__see-also"><span class="term-card__see-also-label">Voir aussi :</span>' + tags + '</div>';
   }
 
-  return '<article class="term-card" role="listitem" tabindex="-1" id="terme-' + echapperHtml(terme.id) + '">'
+  return '<article class="term-card" role="listitem" tabindex="-1" aria-labelledby="terme-en-' + echapperHtml(terme.id) + '" id="terme-' + echapperHtml(terme.id) + '">'
     + '<div class="term-card__header">'
-    +   '<span class="term-card__en">' + surlignerTexte(terme.en, recherche) + '</span>'
+    +   '<span class="term-card__en" id="terme-en-' + echapperHtml(terme.id) + '">' + surlignerTexte(terme.en, recherche) + '</span>'
     +   badge
     + '</div>'
     + '<p class="term-card__fr">' + surlignerTexte(terme.fr, recherche) + '</p>'

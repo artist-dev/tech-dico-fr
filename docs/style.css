@@ -370,6 +370,7 @@ kbd {
   background: var(--color-bg);
   padding: var(--space-5) var(--space-6);
   transition: background var(--transition);
+  scroll-margin-top: 5rem; /* en-tête sticky : la fiche focalisée ne passe pas dessous */
 }
 .term-card:hover {
   background: var(--color-bg-subtle);
@@ -428,7 +429,7 @@ kbd {
 }
 .term-card__see-also-label {
   font-size: 0.75rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary); /* contraste suffisant (muted trop pâle) */
 }
 
 .see-also-tag {

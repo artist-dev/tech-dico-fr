@@ -204,7 +204,7 @@
       "en": "promise",
       "fr": "promesse",
       "category": "frontend",
-      "definition": "Objet JavaScript qui représente le résultat futur d'une opération asynchrone, comme une requête réseau. Il peut être en attente, réussi (resolved) ou échoué (rejected), et permet d'enchaîner des actions avec .then() et .catch() au lieu d'empiler des callbacks.",
+      "definition": "Objet JavaScript qui représente le résultat futur d'une opération asynchrone, comme une requête réseau. Il peut être en attente, réussi (fulfilled) ou échoué (rejected), et permet d'enchaîner des actions avec .then() et .catch() au lieu d'empiler des callbacks.",
       "example": "fetch('/api/users').then(res => res.json()).catch(err => console.error(err));",
       "see_also": ["callback", "async-await"]
     },
@@ -222,7 +222,7 @@
       "en": "deadlock",
       "fr": "interblocage",
       "category": "backend",
-      "definition": "Situation où deux processus ou threads s'attendent mutuellement, chacun détenant une ressource dont l'autre a besoin. Aucun ne peut avancer et le programme reste figé. On l'évite en acquérant les verrous toujours dans le même ordre.",
+      "definition": "Situation où deux processus ou threads (fils d'exécution) s'attendent mutuellement, chacun détenant une ressource dont l'autre a besoin. Aucun ne peut avancer et le programme reste figé. On l'évite en acquérant les verrous toujours dans le même ordre.",
       "example": "Le thread A verrouille la table clients puis attend commandes, pendant que le thread B fait l'inverse : deadlock.",
       "see_also": ["mutex", "semaphore", "race-condition"]
     },
@@ -321,7 +321,7 @@
       "en": "schema",
       "fr": "schéma",
       "category": "database",
-      "definition": "Description de la structure d'une base de données : tables, colonnes, types de données, clés et relations. Il définit ce qui est autorisé à être stocké. Le mot s'emploie aussi pour décrire la forme attendue d'un JSON ou d'une API.",
+      "definition": "Description de la structure d'une base de données : tables, colonnes, types de données, clés et relations. Elle précise ce qu'on a le droit d'y stocker. Le mot s'emploie aussi pour décrire la forme attendue d'un JSON ou d'une API.",
       "example": "Le schéma de la table users contient id (entier), email (texte unique) et created_at (date).",
       "see_also": ["migration", "primary-key", "normalization"]
     },
@@ -375,7 +375,7 @@
       "en": "semaphore",
       "fr": "sémaphore",
       "category": "backend",
-      "definition": "Mécanisme de synchronisation qui limite le nombre de threads ou de processus pouvant accéder en même temps à une ressource. Contrairement à un mutex qui n'autorise qu'un seul accès, un sémaphore en autorise N.",
+      "definition": "Mécanisme de synchronisation qui limite le nombre de threads (fils d'exécution) ou de processus pouvant accéder en même temps à une ressource. Contrairement à un mutex qui n'autorise qu'un seul accès, un sémaphore en autorise N.",
       "example": "Un sémaphore à 5 permet au maximum 5 connexions simultanées à un service externe.",
       "see_also": ["mutex", "deadlock", "thread-safe"]
     },
@@ -384,7 +384,7 @@
       "en": "query builder",
       "fr": "constructeur de requêtes",
       "category": "database",
-      "definition": "Outil qui permet d'écrire des requêtes SQL à l'aide de méthodes du langage de programmation plutôt qu'avec du texte brut. Il est plus sûr contre les injections SQL et plus lisible qu'une chaîne concaténée, tout en restant plus proche du SQL qu'un ORM.",
+      "definition": "Outil qui permet d'écrire des requêtes SQL à l'aide de méthodes du langage de programmation plutôt qu'avec du texte brut. Il est mieux protégé contre les injections SQL et plus lisible qu'une chaîne concaténée, tout en restant plus proche du SQL qu'un ORM.",
       "example": "db.select('*').from('users').where('age', '>', 18) avec Knex.",
       "see_also": ["orm", "sql-injection", "active-record"]
     },
@@ -420,7 +420,7 @@
       "en": "XSS (Cross-Site Scripting)",
       "fr": "injection de script intersites",
       "category": "security",
-      "definition": "Faille qui permet à un attaquant d'injecter du JavaScript dans une page vue par d'autres utilisateurs. Le script peut voler des cookies ou des sessions. On s'en protège en échappant toujours les données affichées et en utilisant une politique CSP.",
+      "definition": "Faille qui permet à un attaquant d'injecter du JavaScript dans une page vue par d'autres utilisateurs. Le script peut voler des cookies ou des sessions. On s'en protège en échappant toujours les données affichées et en utilisant une politique de sécurité de contenu (CSP).",
       "example": "Un commentaire contenant <script>…</script> affiché tel quel dans la page exécute le code de l'attaquant chez chaque visiteur.",
       "see_also": ["csrf", "sql-injection", "cookie"]
     },
@@ -502,7 +502,7 @@
       "fr": "code répétitif / gabarit",
       "category": "general",
       "definition": "Code standard qu'il faut écrire presque à l'identique dans de nombreux projets, sans valeur métier propre : configuration, structure de base, imports. Les frameworks et générateurs cherchent à le réduire.",
-      "example": "Un template de projet Express avec la configuration, le routage et les dossiers déjà en place.",
+      "example": "Chaque nouveau service Express commence par les mêmes 50 lignes de boilerplate : imports, configuration, routes vides.",
       "see_also": []
     },
     {
@@ -528,7 +528,7 @@
       "en": "latency",
       "fr": "latence",
       "category": "general",
-      "definition": "Délai entre l'envoi d'une demande et la réception de la réponse. Elle dépend de la distance, du réseau et du temps de traitement. Réduire la latence rend une application plus réactive, indépendamment de la quantité de données transférées.",
+      "definition": "Délai entre l'envoi d'une demande et la réception de la réponse. Elle dépend de la distance, du réseau et du temps de traitement. Réduire la latence rend une application plus réactive ; elle se distingue du débit, qui mesure la quantité de données transférées par seconde.",
       "example": "Un serveur à l'autre bout du monde ajoute 200 ms de latence à chaque requête.",
       "see_also": ["cache", "scalability"]
     },
@@ -544,7 +544,7 @@
     {
       "id": "cache",
       "en": "cache",
-      "fr": "cache / mémoire tampon",
+      "fr": "cache / antémémoire",
       "category": "backend",
       "definition": "Stockage temporaire de résultats déjà calculés ou déjà téléchargés, pour les resservir plus vite sans refaire le travail. Il accélère les applications mais impose de décider quand les données mises en cache deviennent périmées.",
       "example": "Le résultat d'une requête SQL lente est gardé 10 minutes en mémoire avec Redis.",
@@ -555,7 +555,7 @@
       "en": "endpoint",
       "fr": "point d'accès",
       "category": "web",
-      "definition": "URL précise d'une API qui permet d'effectuer une action ou d'obtenir une ressource. Chaque endpoint est associé à une méthode HTTP et à un comportement défini.",
+      "definition": "URL précise d'une API qui permet d'effectuer une action ou d'obtenir une ressource. Chaque endpoint accepte une ou plusieurs méthodes HTTP, chacune avec un comportement défini.",
       "example": "GET /api/users/42 est l'endpoint qui renvoie les informations de l'utilisateur 42.",
       "see_also": ["api", "rest", "http-methods"]
     },
@@ -753,7 +753,7 @@
       "en": "join",
       "fr": "jointure",
       "category": "database",
-      "definition": "Opération SQL qui combine les lignes de deux tables en s'appuyant sur une colonne commune, généralement une clé étrangère. Elle permet de récupérer en une requête des données réparties dans plusieurs tables.",
+      "definition": "Opération SQL qui combine les lignes de deux tables en s'appuyant sur une colonne commune, généralement une clé étrangère (colonne qui renvoie à la clé primaire d'une autre table). Elle permet de récupérer en une requête des données réparties dans plusieurs tables.",
       "example": "SELECT * FROM orders JOIN users ON orders.user_id = users.id; renvoie chaque commande avec son client.",
       "see_also": ["primary-key", "normalization", "index"]
     },
@@ -762,7 +762,7 @@
       "en": "primary key",
       "fr": "clé primaire",
       "category": "database",
-      "definition": "Colonne, ou ensemble de colonnes, qui identifie de façon unique chaque ligne d'une table. Elle ne peut être ni vide ni dupliquée. Les autres tables s'y réfèrent avec une clé étrangère.",
+      "definition": "Colonne, ou ensemble de colonnes, qui identifie de façon unique chaque ligne d'une table. Elle ne peut être ni vide ni dupliquée. Les autres tables s'y réfèrent avec une clé étrangère, une colonne qui en reprend la valeur.",
       "example": "La colonne id de la table users est sa clé primaire : chaque utilisateur a un id différent.",
       "see_also": ["join", "index", "schema"]
     },
