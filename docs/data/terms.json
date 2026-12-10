@@ -250,7 +250,7 @@
       "fr": "intercepteur",
       "category": "backend",
       "definition": "Morceau de code qui s'insère automatiquement avant ou après le traitement d'une requête ou d'une réponse, sans modifier le code appelant. Il sert à factoriser des tâches répétitives comme ajouter un jeton d'authentification ou gérer les erreurs.",
-      "example": "Un intercepteur Axios ajoute l'en-tête Authorization à chaque requête sortante.",
+      "example": "Un intercepteur NestJS journalise chaque requête entrante avant qu'elle n'atteigne le contrôleur.",
       "see_also": ["middleware", "header", "token"]
     },
     {
@@ -357,7 +357,7 @@
       "en": "temporal dead zone (TDZ)",
       "fr": "zone morte temporelle",
       "category": "frontend",
-      "definition": "Période entre le début d'un bloc et la ligne où une variable let ou const est déclarée. Pendant cette période, la variable existe mais y accéder déclenche une ReferenceError. C'est ce qui distingue let et const du var.",
+      "definition": "Période entre le début d'un bloc et la ligne où une variable let ou const est déclarée. Pendant cette période, la variable existe mais y accéder déclenche une ReferenceError (erreur : variable pas encore initialisée). C'est ce qui distingue let et const de l'ancien var, utilisable avant sa déclaration avec la valeur undefined.",
       "example": "console.log(a); let a = 5; provoque une ReferenceError car a est encore dans sa zone morte.",
       "see_also": ["hoisting", "scope"]
     },
@@ -429,7 +429,7 @@
       "en": "token",
       "fr": "jeton",
       "category": "security",
-      "definition": "Chaîne de caractères qui prouve l'identité ou les droits de son détenteur, sans renvoyer le mot de passe à chaque requête. Un token est généralement temporaire et peut être révoqué en cas de vol.",
+      "definition": "Chaîne de caractères qui prouve l'identité ou les droits de son détenteur, sans renvoyer le mot de passe à chaque requête. Un token est généralement temporaire et peut être révoqué (invalidé) en cas de vol.",
       "example": "Après la connexion, l'application stocke un token d'accès valable 15 minutes.",
       "see_also": ["jwt", "authentication", "session"]
     },
@@ -466,7 +466,7 @@
       "fr": "transpileur",
       "category": "frontend",
       "definition": "Outil qui convertit du code source d'un langage ou d'une version vers un autre de niveau comparable, par exemple du TypeScript ou du JavaScript moderne vers du JavaScript compatible avec d'anciens navigateurs. Cela permet d'utiliser des syntaxes récentes sans attendre que tous les navigateurs les prennent en charge.",
-      "example": "Babel transforme les fonctions fléchées ES6 en fonctions classiques pour les anciens navigateurs.",
+      "example": "Babel transforme les fonctions fléchées d'ES6 (la syntaxe =>) en fonctions classiques pour les anciens navigateurs.",
       "see_also": ["polyfill", "bundler"]
     },
     {
@@ -503,7 +503,7 @@
       "category": "general",
       "definition": "Code standard qu'il faut écrire presque à l'identique dans de nombreux projets, sans valeur métier propre : configuration, structure de base, imports. Les frameworks et générateurs cherchent à le réduire.",
       "example": "Chaque nouveau service Express commence par les mêmes 50 lignes de boilerplate : imports, configuration, routes vides.",
-      "see_also": []
+      "see_also": ["dependency", "refactoring"]
     },
     {
       "id": "dependency",
@@ -897,9 +897,9 @@
       "en": "hashing",
       "fr": "hachage",
       "category": "security",
-      "definition": "Transformation d'une donnée en une empreinte de taille fixe, à sens unique : on ne peut pas retrouver l'original à partir de l'empreinte. On l'utilise pour stocker les mots de passe sans jamais les conserver en clair.",
+      "definition": "Transformation d'une donnée en une empreinte de taille fixe, à sens unique : on ne peut pas retrouver l'original à partir de l'empreinte. On l'utilise pour stocker les mots de passe sans jamais les conserver en clair, avec un algorithme lent et salé (bcrypt, Argon2).",
       "example": "On stocke le hash bcrypt du mot de passe ; à la connexion, on compare le hash du mot de passe saisi.",
-      "see_also": ["authentication", "token", "sql-injection"]
+      "see_also": ["authentication", "token"]
     },
     {
       "id": "sql-injection",
