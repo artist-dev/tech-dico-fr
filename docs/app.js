@@ -46,6 +46,7 @@ var etat = {
   termesFiltrés:    [],   /* Termes après application de la recherche et du filtre */
   categorieActive:  'all', /* Catégorie sélectionnée ('all' = toutes) */
   texteRecherche:   '',   /* Texte saisi dans la barre de recherche */
+  idCible:          null, /* id du terme ouvert via « Voir aussi » (null = aucun) */
   pageActuelle:     1     /* Page de pagination actuellement affichée */
 };
 
@@ -93,6 +94,16 @@ function trierParAlpha(termes) {
 }
 
 /*
+ * Retourne le terme dont l'id est donné, ou null s'il n'existe pas.
+ */
+function trouverTermeParId(id) {
+  for (var i = 0; i < etat.tousLesTermes.length; i++) {
+    if (etat.tousLesTermes[i].id === id) return etat.tousLesTermes[i];
+  }
+  return null;
+}
+
+/*
  * Extrait la liste des catégories uniques présentes dans les termes.
  * Retourne un tableau trié.
  */
@@ -128,6 +139,9 @@ function appliquerFiltres() {
     var bonneCategorie = (categorie === 'all') || (terme.category === categorie);
     if (!bonneCategorie) return false;
 
+    /* Renvoi « Voir aussi » : on n'affiche que la fiche visée, trouvée par son id */
+    if (etat.idCible !== null) return terme.id === etat.idCible;
+
     /* Si pas de texte, on passe directement */
     if (texte === '') return true;
 
@@ -158,9 +172,20 @@ function surlignerTexte(texte, recherche) {
   if (!recherche || recherche.trim() === '') return echapperHtml(texte);
 
   var motifEscape = recherche.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  var regex = new RegExp('(' + motifEscape + ')', 'gi');
+  var regex = new RegExp(motifEscape, 'gi');
 
-  return echapperHtml(texte).replace(regex, '<mark>$1</mark>');
+  /* On cherche dans le texte brut, puis on échappe chaque morceau : ainsi la
+     recherche ne peut pas tomber au milieu d'une entité HTML (&#39;, &quot;…). */
+  var resultat = '';
+  var dernier = 0;
+  var trouve;
+  while ((trouve = regex.exec(texte)) !== null) {
+    if (trouve[0] === '') { regex.lastIndex++; continue; }
+    resultat += echapperHtml(texte.slice(dernier, trouve.index))
+      + '<mark>' + echapperHtml(trouve[0]) + '</mark>';
+    dernier = trouve.index + trouve[0].length;
+  }
+  return resultat + echapperHtml(texte.slice(dernier));
 }
 
 /*
@@ -170,7 +195,9 @@ function surlignerTexte(texte, recherche) {
 function echapperHtml(texte) {
   var div = document.createElement('div');
   div.appendChild(document.createTextNode(texte));
-  return div.innerHTML;
+  /* innerHTML n'échappe pas les guillemets : on le fait pour pouvoir
+     utiliser le résultat dans un attribut HTML (title="…", data-…="…"). */
+  return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 
@@ -200,6 +227,7 @@ function construireFiltres(categories) {
   conteneur.querySelectorAll('[data-category]').forEach(function(btn) {
     btn.addEventListener('click', function() {
       etat.categorieActive = btn.dataset.category;
+      etat.idCible = null;
       appliquerFiltres();
       mettreAJourBoutonsFiltres();
     });
@@ -230,14 +258,19 @@ function creerCarteTerme(terme, recherche) {
   var voirAussi = '';
   if (terme.see_also && terme.see_also.length > 0) {
     var tags = terme.see_also.map(function(id) {
-      return '<button class="see-also-tag" data-search="' + echapperHtml(id) + '" title="Rechercher ' + echapperHtml(id) + '">' + echapperHtml(id) + '</button>';
+      var cible = trouverTermeParId(id);
+      /* Fiche absente : étiquette inactive, pas de bouton cliquable */
+      if (!cible) {
+        return '<span class="see-also-tag see-also-tag--inactive">' + echapperHtml(id) + '<span class="sr-only"> (fiche pas encore disponible)</span></span>';
+      }
+      return '<button class="see-also-tag" data-voir-id="' + echapperHtml(id) + '" title="Ouvrir la fiche ' + echapperHtml(cible.en) + '">' + echapperHtml(id) + '</button>';
     }).join('');
     voirAussi = '<div class="term-card__see-also"><span class="term-card__see-also-label">Voir aussi :</span>' + tags + '</div>';
   }
 
-  return '<article class="term-card" role="listitem" id="terme-' + echapperHtml(terme.id) + '">'
+  return '<article class="term-card" role="listitem" tabindex="-1" aria-labelledby="terme-en-' + echapperHtml(terme.id) + '" id="terme-' + echapperHtml(terme.id) + '">'
     + '<div class="term-card__header">'
-    +   '<span class="term-card__en">' + surlignerTexte(terme.en, recherche) + '</span>'
+    +   '<span class="term-card__en" id="terme-en-' + echapperHtml(terme.id) + '">' + surlignerTexte(terme.en, recherche) + '</span>'
     +   badge
     + '</div>'
     + '<p class="term-card__fr">' + surlignerTexte(terme.fr, recherche) + '</p>'
@@ -274,16 +307,21 @@ function afficherTermes() {
   }).join('');
 
   /* Attacher les clics sur les tags "voir aussi" */
-  grille.querySelectorAll('[data-search]').forEach(function(tag) {
+  grille.querySelectorAll('[data-voir-id]').forEach(function(tag) {
     tag.addEventListener('click', function() {
+      var cible = trouverTermeParId(tag.dataset.voirId);
       var input = document.getElementById('search-input');
-      if (input) {
-        input.value = tag.dataset.search;
-        etat.texteRecherche = tag.dataset.search;
+      if (cible && input) {
+        input.value = cible.en;
+        etat.texteRecherche = cible.en;
+        etat.idCible = cible.id;
         etat.categorieActive = 'all';
         appliquerFiltres();
         mettreAJourBoutonsFiltres();
-        input.focus();
+        /* Le bouton cliqué disparaît avec le nouvel affichage : on place le focus
+           sur la fiche ouverte (le clavier continue depuis elle, sans piège). */
+        var carte = document.getElementById('terme-' + cible.id);
+        if (carte) carte.focus();
       }
     });
   });
@@ -366,6 +404,7 @@ function initialiserEvenements() {
   if (inputRecherche) {
     inputRecherche.addEventListener('input', function() {
       etat.texteRecherche = inputRecherche.value;
+      etat.idCible = null; /* une saisie libre annule le renvoi « Voir aussi » */
       appliquerFiltres();
     });
   }
