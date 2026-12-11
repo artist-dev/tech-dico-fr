@@ -222,7 +222,7 @@
       "en": "deadlock",
       "fr": "interblocage",
       "category": "backend",
-      "definition": "Situation où deux processus ou threads (fils d'exécution) s'attendent mutuellement, chacun détenant une ressource dont l'autre a besoin. Aucun ne peut avancer et le programme reste figé. On l'évite en acquérant les verrous toujours dans le même ordre.",
+      "definition": "Situation où deux processus ou threads (fils d'exécution) s'attendent mutuellement, chacun détenant une ressource dont l'autre a besoin. Aucun ne peut avancer et le programme reste figé. On l'évite en prenant toujours les verrous (mécanismes d'exclusion, voir mutex) dans le même ordre.",
       "example": "Le thread A verrouille la table clients puis attend commandes, pendant que le thread B fait l'inverse : deadlock.",
       "see_also": ["mutex", "semaphore", "race-condition"]
     },
@@ -789,7 +789,7 @@
       "en": "container",
       "fr": "conteneur",
       "category": "devops",
-      "definition": "Environnement isolé et léger qui exécute une application avec ses dépendances. Contrairement à une machine virtuelle, il partage le noyau du système hôte, ce qui le rend rapide à démarrer et peu gourmand.",
+      "definition": "Environnement isolé et léger qui exécute une application avec ses dépendances. Contrairement à une machine virtuelle (qui simule un ordinateur complet), il partage le noyau, c'est-à-dire le cœur du système de la machine hôte, ce qui le rend rapide à démarrer et peu gourmand.",
       "example": "La base de données et l'API tournent chacune dans leur conteneur sur le même serveur.",
       "see_also": ["docker", "kubernetes", "microservice"]
     },
