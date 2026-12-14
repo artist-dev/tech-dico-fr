@@ -370,6 +370,7 @@ kbd {
   background: var(--color-bg);
   padding: var(--space-5) var(--space-6);
   transition: background var(--transition);
+  scroll-margin-top: 5rem; /* en-tête sticky : la fiche focalisée ne passe pas dessous */
 }
 .term-card:hover {
   background: var(--color-bg-subtle);
@@ -428,7 +429,7 @@ kbd {
 }
 .term-card__see-also-label {
   font-size: 0.75rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary); /* contraste suffisant (muted trop pâle) */
 }
 
 .see-also-tag {
@@ -445,6 +446,18 @@ kbd {
 .see-also-tag:hover {
   color: var(--color-primary);
   border-color: var(--color-primary);
+}
+.see-also-tag--inactive,
+.see-also-tag--inactive:hover {
+  cursor: default;
+  font-style: italic;
+  color: var(--color-text-secondary);
+  border-style: dashed;
+  border-color: var(--color-border);
+}
+.term-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 
@@ -528,6 +541,9 @@ mark {
   gap: var(--space-4);
   margin-top: var(--space-8);
   flex-wrap: wrap;
+}
+.pagination[hidden] {
+  display: none; /* sinon display:flex l'emporte sur l'attribut hidden */
 }
 .pagination__info {
   font-size: 0.8125rem;
